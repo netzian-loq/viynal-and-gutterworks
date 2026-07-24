@@ -38,7 +38,7 @@ export default function ContactForm() {
             name="firstName"
             type="text"
             required
-            className="mt-1 w-full rounded-md border border-black/15 px-3 py-2 text-sm outline-none focus:border-brand-blue-600 focus:ring-2 focus:ring-brand-blue-100"
+            className="mt-1 w-full rounded-md border border-black/15 px-3 py-2 text-base outline-none focus:border-brand-blue-600 focus:ring-2 focus:ring-brand-blue-100"
           />
         </div>
         <div>
@@ -50,7 +50,7 @@ export default function ContactForm() {
             name="lastName"
             type="text"
             required
-            className="mt-1 w-full rounded-md border border-black/15 px-3 py-2 text-sm outline-none focus:border-brand-blue-600 focus:ring-2 focus:ring-brand-blue-100"
+            className="mt-1 w-full rounded-md border border-black/15 px-3 py-2 text-base outline-none focus:border-brand-blue-600 focus:ring-2 focus:ring-brand-blue-100"
           />
         </div>
       </div>

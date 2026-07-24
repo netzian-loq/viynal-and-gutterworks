@@ -15,7 +15,7 @@ export default function Footer() {
             href={business.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue-500 hover:text-white"
+            className="-ml-2 mt-4 inline-flex items-center gap-2 rounded px-2 py-2 text-sm font-semibold text-brand-blue-500 hover:text-white"
           >
             Find us on Facebook
           </a>
@@ -25,10 +25,13 @@ export default function Footer() {
           <h3 className="text-sm font-bold uppercase tracking-wide text-white/80">
             Site
           </h3>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-1">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-sm text-white/70 hover:text-white">
+                <Link
+                  href={item.href}
+                  className="block py-2 text-sm text-white/70 hover:text-white"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -40,18 +43,18 @@ export default function Footer() {
           <h3 className="text-sm font-bold uppercase tracking-wide text-white/80">
             Contact
           </h3>
-          <ul className="mt-3 space-y-2 text-sm text-white/70">
+          <ul className="mt-1 text-sm text-white/70">
             <li>
-              <a href={business.phoneHref} className="hover:text-white">
+              <a href={business.phoneHref} className="block py-2 hover:text-white">
                 {business.phone}
               </a>
             </li>
             <li>
-              <a href={business.emailHref} className="hover:text-white">
+              <a href={business.emailHref} className="block py-2 hover:text-white">
                 {business.email}
               </a>
             </li>
-            <li>{business.serviceArea}</li>
+            <li className="py-2">{business.serviceArea}</li>
           </ul>
         </div>
       </div>

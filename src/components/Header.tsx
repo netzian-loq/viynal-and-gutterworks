@@ -19,7 +19,7 @@ export default function Header() {
             alt={`${business.name} logo`}
             width={44}
             height={44}
-            className="rounded-sm"
+            className="h-11 w-11 rounded-sm object-contain"
             priority
           />
           <span className="leading-tight">

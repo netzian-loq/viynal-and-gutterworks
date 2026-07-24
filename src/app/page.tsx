@@ -54,13 +54,13 @@ export default function Home() {
                 sizes="100vw"
                 className="object-cover"
               />
-              <HeroHotspots />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
                 <p className="max-w-md text-sm font-medium text-white/90 sm:text-base">
                   Every project pairs trusted, warrantied materials with a
                   crew that treats your home like their own.
                 </p>
               </div>
+              <HeroHotspots />
             </div>
           </div>
         </Reveal>
