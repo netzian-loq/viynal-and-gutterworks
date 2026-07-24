@@ -3,52 +3,67 @@ import Link from "next/link";
 import ServiceCard from "@/components/ServiceCard";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
-import ParallaxImage from "@/components/motion/ParallaxImage";
-import ParallaxHeroBackground from "@/components/motion/ParallaxHeroBackground";
+import HeroHotspots from "@/components/HeroHotspots";
 import { business } from "@/lib/business";
 
 export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-950 via-brand-navy-900 to-brand-navy-800 text-white">
-        <ParallaxHeroBackground />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:items-center">
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
           <Reveal direction="up">
-            <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-500">
+            <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-600">
               Shelbyville, TN &middot; Family-Owned Since {business.foundedYear}
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              Vinyl Siding, Gutters &amp; Windows Done Right
+            <h1 className="mt-3 text-[13vw] font-extrabold uppercase leading-[0.9] tracking-tight text-brand-navy-950 sm:text-[9vw] lg:text-[6.5vw]">
+              Vinyl &amp;<br />Gutterworks
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-white/80">
-              We help Shelbyville homeowners make their home improvement
-              dreams a reality &mdash; quality workmanship, honest pricing,
-              and a smooth, stress-free process from start to finish.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href={business.phoneHref}
-                className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white shadow-lg shadow-brand-blue-600/30 transition-colors hover:bg-brand-blue-500"
-              >
-                Call {business.phone}
-              </a>
-              <Link
-                href="/contact"
-                className="rounded-md border border-white/30 px-6 py-3 text-base font-bold text-white transition-colors hover:bg-white/10"
-              >
-                Get a Free Estimate
-              </Link>
+            <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-lg text-lg text-black/60">
+                Vinyl siding, seamless gutters &amp; replacement windows
+                &mdash; installed by Shelbyville&apos;s trusted home
+                improvement professionals since {business.foundedYear}.
+              </p>
+              <div className="flex flex-none flex-wrap gap-3">
+                <a
+                  href={business.phoneHref}
+                  className="rounded-full bg-brand-navy-950 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-blue-600"
+                >
+                  Call {business.phone}
+                </a>
+                <Link
+                  href="/contact"
+                  className="rounded-full border border-brand-navy-950/20 px-6 py-3 text-sm font-bold uppercase tracking-wide text-brand-navy-950 transition-colors hover:bg-brand-blue-50"
+                >
+                  Free Estimate
+                </Link>
+              </div>
             </div>
           </Reveal>
-          <Reveal direction="right" delay={0.15}>
-            <ParallaxImage
-              src="/images/home-hero-house.jpg"
-              alt="Home with new vinyl siding installed by Vinyl & Gutterworks in Shelbyville, TN"
-              priority
-            />
-          </Reveal>
         </div>
+
+        <Reveal direction="up" delay={0.15} className="mt-10 sm:mt-12">
+          <div className="relative mx-auto aspect-[16/10] w-full max-w-6xl overflow-hidden sm:rounded-2xl sm:px-6 md:aspect-[16/8]">
+            <div className="relative h-full w-full overflow-hidden sm:rounded-2xl">
+              <Image
+                src="/images/home-hero-house.jpg"
+                alt="Home with new vinyl siding, gutters, and windows installed by Vinyl & Gutterworks in Shelbyville, TN"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+              <HeroHotspots />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
+                <p className="max-w-md text-sm font-medium text-white/90 sm:text-base">
+                  Every project pairs trusted, warrantied materials with a
+                  crew that treats your home like their own.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Services */}
