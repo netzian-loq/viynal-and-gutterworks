@@ -7,7 +7,7 @@ import { business } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Vinyl & Gutterworks in Shelbyville, TN for a free estimate on vinyl siding, gutters, or replacement windows.",
+    "Contact Vinyl and Gutterworks in Shelbyville, TN for a free estimate on vinyl siding, gutters, or replacement windows.",
   alternates: { canonical: "/contact" },
 };
 

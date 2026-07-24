@@ -10,7 +10,7 @@ import { business } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Seamless Gutter Installation",
   description:
-    "Senox seamless aluminum gutters installed in Shelbyville, TN. 5″ & 6″ K-style and 6″ Half Round in 30+ colors and copper.",
+    "Senox seamless aluminum gutters installed in Shelbyville, TN. 5″ & 6″ K-style in 30+ colors and copper.",
   alternates: { canonical: "/gutters" },
 };
 
@@ -51,10 +51,9 @@ export default function GuttersPage() {
             decades of protection.
           </p>
           <p className="mt-4 text-black/70">
-            Senox manufactures the largest selection of seamless raingutter
-            products, with a complete line of 5&Prime; &amp; 6&Prime; regular
-            K-style and 6&Prime; Half Round gutters, available in 30 painted
-            aluminum colors and copper.
+            Senox manufactures a wide selection of seamless raingutter
+            products, with a complete line of 5&Prime; &amp; 6&Prime; K-style
+            gutters, available in 30 painted aluminum colors and copper.
           </p>
         </Reveal>
         <StaggerGroup className="grid grid-cols-2 gap-4">
@@ -69,8 +68,8 @@ export default function GuttersPage() {
           </StaggerItem>
           <StaggerItem className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
             <Image
-              src="/images/gutter-halfround.jpg"
-              alt="Half Round gutter installed on a home"
+              src="/images/home-gutter.png"
+              alt="Close-up of a seamless gutter installation"
               fill
               sizes="(min-width: 768px) 250px, 45vw"
               className="object-cover"
@@ -93,11 +92,11 @@ export default function GuttersPage() {
             </StaggerItem>
             <StaggerItem className="rounded-xl bg-white p-6 shadow-sm">
               <h3 className="text-lg font-bold text-brand-navy-900">
-                6&Prime; Half Round
+                Seamless, Not Sectional
               </h3>
               <p className="mt-2 text-sm text-black/60">
-                A classic, curved profile often paired with historic or
-                high-end homes for a traditional look.
+                Formed on-site to fit your home exactly &mdash; fewer joints
+                means fewer leaks and a cleaner look.
               </p>
             </StaggerItem>
           </StaggerGroup>

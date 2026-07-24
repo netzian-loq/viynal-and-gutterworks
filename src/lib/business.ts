@@ -1,9 +1,9 @@
 export const business = {
-  name: "Vinyl & Gutterworks",
+  name: "Vinyl and Gutterworks",
   legalName: "Vinyl and Gutterworks of Shelbyville",
   tagline: "Shelbyville's Trusted Home Improvement Professionals Since 2003",
-  phone: "931-619-8785",
-  phoneHref: "tel:+19316198785",
+  phone: "931-684-7772",
+  phoneHref: "tel:+19316847772",
   email: "dodeneal@hotmail.com",
   emailHref: "mailto:dodeneal@hotmail.com",
   serviceArea: "Shelbyville, TN & Surrounding Communities",

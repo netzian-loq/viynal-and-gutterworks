@@ -9,7 +9,7 @@ import { business } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "See recent vinyl siding, gutter, and replacement window projects completed by Vinyl & Gutterworks in Shelbyville, TN.",
+    "See recent vinyl siding, gutter, and replacement window projects completed by Vinyl and Gutterworks in Shelbyville, TN.",
   alternates: { canonical: "/our-work" },
 };
 
@@ -28,11 +28,6 @@ const projects = [
     src: "/images/gutter-kstyle.jpg",
     alt: "Seamless K-style gutter installation",
     caption: "Seamless K-style gutters",
-  },
-  {
-    src: "/images/gutter-halfround.jpg",
-    alt: "Half round gutter installation",
-    caption: "Half Round gutter system",
   },
   {
     src: "/images/home-gutter.png",

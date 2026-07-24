@@ -17,7 +17,7 @@ export default function Home() {
               Shelbyville, TN &middot; Family-Owned Since {business.foundedYear}
             </p>
             <h1 className="mt-3 text-[13vw] font-extrabold uppercase leading-[0.9] tracking-tight text-brand-navy-950 sm:text-[9vw] lg:text-[6.5vw]">
-              Vinyl &amp;<br />Gutterworks
+              Vinyl and<br />Gutterworks
             </h1>
             <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-lg text-lg text-black/60">
@@ -48,7 +48,7 @@ export default function Home() {
             <div className="relative h-full w-full overflow-hidden sm:rounded-2xl">
               <Image
                 src="/images/home-hero-house.jpg"
-                alt="Home with new vinyl siding, gutters, and windows installed by Vinyl & Gutterworks in Shelbyville, TN"
+                alt="Home with new vinyl siding, gutters, and windows installed by Vinyl and Gutterworks in Shelbyville, TN"
                 fill
                 priority
                 sizes="100vw"
@@ -91,7 +91,7 @@ export default function Home() {
             <ServiceCard
               href="/gutters"
               title="Seamless Gutters"
-              description="Senox seamless aluminum gutters in 5″ and 6″ regular styles plus 6″ Half Round, in 30+ colors."
+              description="Senox seamless aluminum gutters in 5″ and 6″ K-style, in 30+ colors."
               image="/images/gutter-kstyle.jpg"
               imageAlt="Seamless K-style gutter installation"
             />
