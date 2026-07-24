@@ -1,19 +1,40 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 type Hotspot = {
   label: string;
   brand: string;
+  href: string;
   top: string;
   left: string;
   flip?: boolean;
 };
 
 const hotspots: Hotspot[] = [
-  { label: "Windows", brand: "Ellison", top: "38%", left: "66%", flip: true },
-  { label: "Siding", brand: "Royal Building Products", top: "56%", left: "16%" },
-  { label: "Gutters", brand: "Senox", top: "58%", left: "50%" },
+  {
+    label: "Windows",
+    brand: "Ellison",
+    href: "/replacement-windows",
+    top: "38%",
+    left: "66%",
+    flip: true,
+  },
+  {
+    label: "Siding",
+    brand: "Royal Building Products",
+    href: "/vinyl-siding",
+    top: "56%",
+    left: "16%",
+  },
+  {
+    label: "Gutters",
+    brand: "Senox",
+    href: "/gutters",
+    top: "58%",
+    left: "50%",
+  },
 ];
 
 const iconPaths: Record<string, string> = {
@@ -46,22 +67,27 @@ export default function HeroHotspots() {
         <motion.div
           key={h.label}
           variants={pinVariants}
-          className={`pointer-events-auto absolute flex max-w-[85vw] items-center gap-2 ${
-            h.flip ? "flex-row-reverse" : ""
-          }`}
+          className="pointer-events-auto absolute"
           style={{ top: h.top, left: h.left }}
         >
-          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-brand-navy-950 shadow-lg ring-4 ring-white/30">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d={iconPaths[h.label]} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-          <span className="whitespace-nowrap rounded-full bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-            {h.label}
-            <span className="ml-1 hidden font-normal text-white/70 sm:inline">
-              &middot; {h.brand}
+          <Link
+            href={h.href}
+            className={`group flex max-w-[85vw] items-center gap-2 ${
+              h.flip ? "flex-row-reverse" : ""
+            }`}
+          >
+            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-brand-navy-950 shadow-lg ring-4 ring-white/30 transition-transform group-hover:scale-110">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d={iconPaths[h.label]} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
-          </span>
+            <span className="whitespace-nowrap rounded-full bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-brand-blue-600">
+              {h.label}
+              <span className="ml-1 hidden font-normal text-white/70 sm:inline">
+                &middot; {h.brand}
+              </span>
+            </span>
+          </Link>
         </motion.div>
       ))}
     </motion.div>
