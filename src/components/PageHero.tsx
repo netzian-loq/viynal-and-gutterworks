@@ -1,4 +1,5 @@
 import Reveal from "@/components/motion/Reveal";
+import ParallaxHeroBackground from "@/components/motion/ParallaxHeroBackground";
 
 export default function PageHero({
   eyebrow,
@@ -10,8 +11,9 @@ export default function PageHero({
   description?: string;
 }) {
   return (
-    <section className="bg-gradient-to-br from-brand-navy-950 via-brand-navy-900 to-brand-navy-800 text-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-950 via-brand-navy-900 to-brand-navy-800 text-white">
+      <ParallaxHeroBackground />
+      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <Reveal>
           {eyebrow && (
             <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-500">

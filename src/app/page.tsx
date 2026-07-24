@@ -4,6 +4,7 @@ import ServiceCard from "@/components/ServiceCard";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import ParallaxImage from "@/components/motion/ParallaxImage";
+import ParallaxHeroBackground from "@/components/motion/ParallaxHeroBackground";
 import { business } from "@/lib/business";
 
 export default function Home() {
@@ -11,7 +12,8 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-950 via-brand-navy-900 to-brand-navy-800 text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:items-center">
+        <ParallaxHeroBackground />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:items-center">
           <Reveal direction="up">
             <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-500">
               Shelbyville, TN &middot; Family-Owned Since {business.foundedYear}
