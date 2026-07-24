@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ColorSwatchGrid from "@/components/ColorSwatchGrid";
+import Reveal from "@/components/motion/Reveal";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function VinylSidingPage() {
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
-        <div>
+        <Reveal direction="left">
           <h2 className="text-2xl font-extrabold text-brand-navy-900">
             Built to Last, Backed by a Real Warranty
           </h2>
@@ -67,8 +68,8 @@ export default function VinylSidingPage() {
             backed by real innovation and technology &mdash; giving you peace
             of mind and improved resale value for the first owner.
           </p>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
+        </Reveal>
+        <Reveal direction="right" delay={0.1} className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
           <Image
             src="/images/siding-house.jpg"
             alt="Home with newly installed vinyl siding"
@@ -76,23 +77,25 @@ export default function VinylSidingPage() {
             sizes="(min-width: 768px) 500px, 90vw"
             className="object-cover"
           />
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-brand-blue-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="text-2xl font-extrabold text-brand-navy-900">
-            Explore Colors &amp; Styles
-          </h2>
-          <p className="mt-2 max-w-2xl text-black/60">
-            Browse popular siding, shake, and board &amp; batten colors below.
-            Swatches are a close approximation &mdash; we&apos;ll bring
-            physical samples to your home so you can see the true color and
-            texture in person.
-          </p>
+          <Reveal>
+            <h2 className="text-2xl font-extrabold text-brand-navy-900">
+              Explore Colors &amp; Styles
+            </h2>
+            <p className="mt-2 max-w-2xl text-black/60">
+              Browse popular siding, shake, and board &amp; batten colors below.
+              Swatches are a close approximation &mdash; we&apos;ll bring
+              physical samples to your home so you can see the true color and
+              texture in person.
+            </p>
+          </Reveal>
 
           <div className="mt-10 grid gap-10 md:grid-cols-1">
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <Reveal className="rounded-xl bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
                 <div className="relative h-16 w-28 flex-none overflow-hidden rounded-md">
                   <Image src="/images/siding-house.jpg" alt="Standard lap siding sample" fill className="object-cover" />
@@ -103,9 +106,9 @@ export default function VinylSidingPage() {
                 </div>
               </div>
               <ColorSwatchGrid title="" swatches={sidingColors} />
-            </div>
+            </Reveal>
 
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <Reveal className="rounded-xl bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
                 <div className="relative h-16 w-28 flex-none overflow-hidden rounded-md">
                   <Image src="/images/siding-shake.png" alt="Shake siding sample" fill className="object-contain" />
@@ -116,9 +119,9 @@ export default function VinylSidingPage() {
                 </div>
               </div>
               <ColorSwatchGrid title="" swatches={shakeColors} />
-            </div>
+            </Reveal>
 
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <Reveal className="rounded-xl bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
                 <div className="relative h-16 w-28 flex-none overflow-hidden rounded-md">
                   <Image src="/images/siding-board-batten.png" alt="Board and batten siding sample" fill className="object-contain" />
@@ -129,7 +132,7 @@ export default function VinylSidingPage() {
                 </div>
               </div>
               <ColorSwatchGrid title="" swatches={boardBattenColors} />
-            </div>
+            </Reveal>
           </div>
 
           <p className="mt-8 text-sm text-black/50">
@@ -147,29 +150,31 @@ export default function VinylSidingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
-        <h2 className="text-2xl font-extrabold text-brand-navy-900">
-          Ready to see samples in person?
-        </h2>
-        <p className="mt-2 text-black/60">
-          Call {business.phone} or request a free estimate and we&apos;ll
-          bring color samples right to your door.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <a
-            href={business.phoneHref}
-            className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
-          >
-            Call {business.phone}
-          </a>
-          <Link
-            href="/contact"
-            className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
-          >
-            Request Free Estimate
-          </Link>
-        </div>
-      </section>
+      <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+        <section>
+          <h2 className="text-2xl font-extrabold text-brand-navy-900">
+            Ready to see samples in person?
+          </h2>
+          <p className="mt-2 text-black/60">
+            Call {business.phone} or request a free estimate and we&apos;ll
+            bring color samples right to your door.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a
+              href={business.phoneHref}
+              className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
+            >
+              Call {business.phone}
+            </a>
+            <Link
+              href="/contact"
+              className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
+            >
+              Request Free Estimate
+            </Link>
+          </div>
+        </section>
+      </Reveal>
     </div>
   );
 }

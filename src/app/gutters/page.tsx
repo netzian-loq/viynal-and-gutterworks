@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ColorSwatchGrid from "@/components/ColorSwatchGrid";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -37,7 +39,7 @@ export default function GuttersPage() {
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
-        <div>
+        <Reveal direction="left">
           <h2 className="text-2xl font-extrabold text-brand-navy-900">
             American-Made Quality Since 1972
           </h2>
@@ -54,9 +56,9 @@ export default function GuttersPage() {
             K-style and 6&Prime; Half Round gutters, available in 30 painted
             aluminum colors and copper.
           </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+        </Reveal>
+        <StaggerGroup className="grid grid-cols-2 gap-4">
+          <StaggerItem className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
             <Image
               src="/images/gutter-kstyle.jpg"
               alt="K-style seamless gutter installed on a home"
@@ -64,8 +66,8 @@ export default function GuttersPage() {
               sizes="(min-width: 768px) 250px, 45vw"
               className="object-cover"
             />
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          </StaggerItem>
+          <StaggerItem className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
             <Image
               src="/images/gutter-halfround.jpg"
               alt="Half Round gutter installed on a home"
@@ -73,14 +75,14 @@ export default function GuttersPage() {
               sizes="(min-width: 768px) 250px, 45vw"
               className="object-cover"
             />
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       <section className="bg-brand-blue-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+          <StaggerGroup className="grid gap-8 md:grid-cols-2">
+            <StaggerItem className="rounded-xl bg-white p-6 shadow-sm">
               <h3 className="text-lg font-bold text-brand-navy-900">
                 5&Prime; &amp; 6&Prime; K-Style
               </h3>
@@ -88,8 +90,8 @@ export default function GuttersPage() {
                 Our most popular style &mdash; higher capacity and a clean,
                 modern profile that fits most homes.
               </p>
-            </div>
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            </StaggerItem>
+            <StaggerItem className="rounded-xl bg-white p-6 shadow-sm">
               <h3 className="text-lg font-bold text-brand-navy-900">
                 6&Prime; Half Round
               </h3>
@@ -97,10 +99,10 @@ export default function GuttersPage() {
                 A classic, curved profile often paired with historic or
                 high-end homes for a traditional look.
               </p>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
 
-          <div className="mt-10 rounded-xl bg-white p-6 shadow-sm">
+          <Reveal className="mt-10 rounded-xl bg-white p-6 shadow-sm">
             <h2 className="text-2xl font-extrabold text-brand-navy-900">
               Explore Gutter Colors
             </h2>
@@ -124,32 +126,34 @@ export default function GuttersPage() {
               </a>
               .
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
-        <h2 className="text-2xl font-extrabold text-brand-navy-900">
-          Get a free gutter estimate
-        </h2>
-        <p className="mt-2 text-black/60">
-          Call {business.phone} or send us a message to schedule a visit.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <a
-            href={business.phoneHref}
-            className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
-          >
-            Call {business.phone}
-          </a>
-          <Link
-            href="/contact"
-            className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
-          >
-            Request Free Estimate
-          </Link>
-        </div>
-      </section>
+      <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+        <section>
+          <h2 className="text-2xl font-extrabold text-brand-navy-900">
+            Get a free gutter estimate
+          </h2>
+          <p className="mt-2 text-black/60">
+            Call {business.phone} or send us a message to schedule a visit.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a
+              href={business.phoneHref}
+              className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
+            >
+              Call {business.phone}
+            </a>
+            <Link
+              href="/contact"
+              className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
+            >
+              Request Free Estimate
+            </Link>
+          </div>
+        </section>
+      </Reveal>
     </div>
   );
 }

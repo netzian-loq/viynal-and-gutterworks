@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -64,27 +66,29 @@ export default function OurWorkPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        <StaggerGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
           {projects.map((p) => (
-            <figure
+            <StaggerItem
               key={p.src + p.caption}
               className="group overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm"
             >
-              <div className="relative aspect-square w-full overflow-hidden">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 45vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <figcaption className="px-3 py-2 text-xs font-semibold text-brand-navy-900">
-                {p.caption}
-              </figcaption>
-            </figure>
+              <figure>
+                <div className="relative aspect-square w-full overflow-hidden">
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 45vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 text-xs font-semibold text-brand-navy-900">
+                  {p.caption}
+                </figcaption>
+              </figure>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         <p className="mt-8 text-center text-sm text-black/50">
           Have a project you&apos;d like us to feature? Send us photos when
@@ -93,7 +97,7 @@ export default function OurWorkPage() {
       </section>
 
       <section className="bg-brand-blue-50">
-        <div className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+        <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
           <h2 className="text-2xl font-extrabold text-brand-navy-900">
             Like what you see?
           </h2>
@@ -114,7 +118,7 @@ export default function OurWorkPage() {
               Request Free Estimate
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

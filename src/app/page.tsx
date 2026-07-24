@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import ServiceCard from "@/components/ServiceCard";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import ParallaxImage from "@/components/motion/ParallaxImage";
 import { business } from "@/lib/business";
 
 export default function Home() {
@@ -9,7 +12,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-950 via-brand-navy-900 to-brand-navy-800 text-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:items-center">
-          <div>
+          <Reveal direction="up">
             <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-500">
               Shelbyville, TN &middot; Family-Owned Since {business.foundedYear}
             </p>
@@ -35,23 +38,20 @@ export default function Home() {
                 Get a Free Estimate
               </Link>
             </div>
-          </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border-4 border-white/10 shadow-2xl">
-            <Image
+          </Reveal>
+          <Reveal direction="right" delay={0.15}>
+            <ParallaxImage
               src="/images/home-hero-house.jpg"
               alt="Home with new vinyl siding installed by Vinyl & Gutterworks in Shelbyville, TN"
-              fill
               priority
-              sizes="(min-width: 768px) 400px, 90vw"
-              className="object-cover"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Services */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="text-center">
+        <Reveal className="text-center">
           <h2 className="text-3xl font-extrabold text-brand-navy-900">
             Our Services
           </h2>
@@ -59,36 +59,42 @@ export default function Home() {
             Three specialties, one trusted local crew. Explore each service
             to see materials, colors, and warranty details.
           </p>
-        </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          <ServiceCard
-            href="/vinyl-siding"
-            title="Vinyl Siding"
-            description="Royal Building Products siding with a Double Lifetime Warranty. Browse colors and styles right on our site."
-            image="/images/siding-house.jpg"
-            imageAlt="Vinyl siding installation example"
-          />
-          <ServiceCard
-            href="/gutters"
-            title="Seamless Gutters"
-            description="Senox seamless aluminum gutters in 5″ and 6″ regular styles plus 6″ Half Round, in 30+ colors."
-            image="/images/gutter-kstyle.jpg"
-            imageAlt="Seamless K-style gutter installation"
-          />
-          <ServiceCard
-            href="/replacement-windows"
-            title="Replacement Windows"
-            description="Ellison replacement windows backed by a Limited Lifetime Window and Door Warranty."
-            image="/images/windows-installed.jpg"
-            imageAlt="Replacement windows installed on a home"
-          />
-        </div>
+        </Reveal>
+        <StaggerGroup className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          <StaggerItem>
+            <ServiceCard
+              href="/vinyl-siding"
+              title="Vinyl Siding"
+              description="Royal Building Products siding with a Double Lifetime Warranty. Browse colors and styles right on our site."
+              image="/images/siding-house.jpg"
+              imageAlt="Vinyl siding installation example"
+            />
+          </StaggerItem>
+          <StaggerItem>
+            <ServiceCard
+              href="/gutters"
+              title="Seamless Gutters"
+              description="Senox seamless aluminum gutters in 5″ and 6″ regular styles plus 6″ Half Round, in 30+ colors."
+              image="/images/gutter-kstyle.jpg"
+              imageAlt="Seamless K-style gutter installation"
+            />
+          </StaggerItem>
+          <StaggerItem>
+            <ServiceCard
+              href="/replacement-windows"
+              title="Replacement Windows"
+              description="Ellison replacement windows backed by a Limited Lifetime Window and Door Warranty."
+              image="/images/windows-installed.jpg"
+              imageAlt="Replacement windows installed on a home"
+            />
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* Why us */}
       <section className="bg-brand-blue-50">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center">
-          <div>
+          <Reveal direction="up">
             <h2 className="text-3xl font-extrabold text-brand-navy-900">
               Your Hometown Home Improvement Professionals
             </h2>
@@ -125,9 +131,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+          </Reveal>
+          <StaggerGroup className="grid grid-cols-2 gap-4">
+            <StaggerItem className="relative aspect-square overflow-hidden rounded-xl shadow-md">
               <Image
                 src="/images/home-gutter.png"
                 alt="Seamless gutter close-up"
@@ -135,8 +141,8 @@ export default function Home() {
                 sizes="220px"
                 className="object-cover"
               />
-            </div>
-            <div className="relative aspect-square overflow-hidden rounded-xl shadow-md">
+            </StaggerItem>
+            <StaggerItem className="relative aspect-square overflow-hidden rounded-xl shadow-md">
               <Image
                 src="/images/home-window.jpg"
                 alt="Replacement window close-up"
@@ -144,14 +150,14 @@ export default function Home() {
                 sizes="220px"
                 className="object-cover"
               />
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-6 rounded-2xl bg-brand-navy-950 px-6 py-10 text-center text-white sm:flex-row sm:text-left">
+        <Reveal className="flex flex-col items-center justify-between gap-6 rounded-2xl bg-brand-navy-950 px-6 py-10 text-center text-white sm:flex-row sm:text-left">
           <div>
             <h2 className="text-2xl font-extrabold">
               Ready to update your home?
@@ -175,7 +181,7 @@ export default function Home() {
               Contact Us
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

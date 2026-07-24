@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -39,7 +41,7 @@ export default function ReplacementWindowsPage() {
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
-        <div>
+        <Reveal direction="left">
           <h2 className="text-2xl font-extrabold text-brand-navy-900">
             Trusted Windows, Installed Right
           </h2>
@@ -54,9 +56,9 @@ export default function ReplacementWindowsPage() {
             Window and Door Warranty, so you can feel confident in your
             investment for years to come.
           </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+        </Reveal>
+        <StaggerGroup className="grid grid-cols-2 gap-4">
+          <StaggerItem className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
             <Image
               src="/images/windows-installed.jpg"
               alt="Replacement windows installed on a home exterior"
@@ -64,8 +66,8 @@ export default function ReplacementWindowsPage() {
               sizes="(min-width: 768px) 250px, 45vw"
               className="object-cover"
             />
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          </StaggerItem>
+          <StaggerItem className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
             <Image
               src="/images/ellison-window.jpg"
               alt="Ellison replacement window close-up"
@@ -73,27 +75,29 @@ export default function ReplacementWindowsPage() {
               sizes="(min-width: 768px) 250px, 45vw"
               className="object-cover"
             />
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       <section className="bg-brand-blue-50">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="text-center text-2xl font-extrabold text-brand-navy-900">
-            Why Homeowners Choose Ellison
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <Reveal>
+            <h2 className="text-center text-2xl font-extrabold text-brand-navy-900">
+              Why Homeowners Choose Ellison
+            </h2>
+          </Reveal>
+          <StaggerGroup className="mt-10 grid gap-6 sm:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title} className="rounded-xl bg-white p-6 shadow-sm">
+              <StaggerItem key={f.title} className="rounded-xl bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-bold text-brand-navy-900">
                   {f.title}
                 </h3>
                 <p className="mt-2 text-sm text-black/60">{f.description}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
-          <div className="mt-10 rounded-xl bg-white p-6 shadow-sm">
+          <Reveal className="mt-10 rounded-xl bg-white p-6 shadow-sm">
             <h3 className="text-lg font-bold text-brand-navy-900">
               Warranty Coverage
             </h3>
@@ -115,32 +119,34 @@ export default function ReplacementWindowsPage() {
               </a>
               .
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
-        <h2 className="text-2xl font-extrabold text-brand-navy-900">
-          Ready to upgrade your windows?
-        </h2>
-        <p className="mt-2 text-black/60">
-          Call {business.phone} or request a free estimate today.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <a
-            href={business.phoneHref}
-            className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
-          >
-            Call {business.phone}
-          </a>
-          <Link
-            href="/contact"
-            className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
-          >
-            Request Free Estimate
-          </Link>
-        </div>
-      </section>
+      <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+        <section>
+          <h2 className="text-2xl font-extrabold text-brand-navy-900">
+            Ready to upgrade your windows?
+          </h2>
+          <p className="mt-2 text-black/60">
+            Call {business.phone} or request a free estimate today.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a
+              href={business.phoneHref}
+              className="rounded-md bg-brand-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-brand-blue-500"
+            >
+              Call {business.phone}
+            </a>
+            <Link
+              href="/contact"
+              className="rounded-md border border-brand-navy-900/20 px-6 py-3 text-base font-bold text-brand-navy-900 hover:bg-brand-blue-50"
+            >
+              Request Free Estimate
+            </Link>
+          </div>
+        </section>
+      </Reveal>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import Reveal from "@/components/motion/Reveal";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -20,11 +21,11 @@ export default function ContactPage() {
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
-        <div className="md:col-span-3 rounded-xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
+        <Reveal direction="left" className="md:col-span-3 rounded-xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
           <ContactForm />
-        </div>
+        </Reveal>
 
-        <div className="md:col-span-2 space-y-6">
+        <Reveal direction="right" delay={0.1} className="md:col-span-2 space-y-6">
           <div className="rounded-xl bg-brand-navy-950 p-6 text-white shadow-sm">
             <h2 className="text-lg font-bold">Talk to us directly</h2>
             <ul className="mt-4 space-y-4 text-sm">
@@ -58,7 +59,7 @@ export default function ContactPage() {
               Vinyl and Gutterworks of Shelbyville on Facebook
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
