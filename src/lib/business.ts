@@ -1,5 +1,5 @@
 export const business = {
-  name: "Vinyl and Gutterworks",
+  name: "Vinyl and Gutterworks of Shelbyville",
   legalName: "Vinyl and Gutterworks of Shelbyville",
   tagline: "Shelbyville's Trusted Home Improvement Professionals Since 2003",
   phone: "931-684-7772",

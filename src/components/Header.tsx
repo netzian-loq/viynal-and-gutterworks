@@ -22,13 +22,8 @@ export default function Header() {
             className="h-11 w-11 rounded-sm object-contain"
             priority
           />
-          <span className="leading-tight">
-            <span className="block text-lg font-bold text-brand-navy-900">
-              {business.name}
-            </span>
-            <span className="block text-xs font-medium text-brand-blue-600">
-              Shelbyville, TN
-            </span>
+          <span className="block max-w-[180px] text-base font-bold leading-tight text-brand-navy-900 sm:max-w-none sm:text-lg">
+            {business.name}
           </span>
         </Link>
 

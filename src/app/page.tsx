@@ -16,8 +16,8 @@ export default function Home() {
             <p className="text-sm font-bold uppercase tracking-widest text-brand-blue-600">
               Shelbyville, TN &middot; Family-Owned Since {business.foundedYear}
             </p>
-            <h1 className="mt-3 text-[13vw] font-extrabold uppercase leading-[0.9] tracking-tight text-brand-navy-950 sm:text-[9vw] lg:text-[6.5vw]">
-              Vinyl and<br />Gutterworks
+            <h1 className="mt-3 text-[11vw] font-extrabold uppercase leading-[0.9] tracking-tight text-brand-navy-950 sm:text-[8vw] lg:text-[5.5vw]">
+              Vinyl and<br />Gutterworks<br />of Shelbyville
             </h1>
             <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-lg text-lg text-black/60">
@@ -48,7 +48,7 @@ export default function Home() {
             <div className="relative h-full w-full overflow-hidden sm:rounded-2xl">
               <Image
                 src="/images/home-hero-house.jpg"
-                alt="Home with new vinyl siding, gutters, and windows installed by Vinyl and Gutterworks in Shelbyville, TN"
+                alt="Home with new vinyl siding, gutters, and windows installed by Vinyl and Gutterworks of Shelbyville"
                 fill
                 priority
                 sizes="100vw"

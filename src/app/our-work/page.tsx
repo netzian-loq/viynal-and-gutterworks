@@ -9,7 +9,7 @@ import { business } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "See recent vinyl siding, gutter, and replacement window projects completed by Vinyl and Gutterworks in Shelbyville, TN.",
+    "See recent vinyl siding, gutter, and replacement window projects completed by Vinyl and Gutterworks of Shelbyville.",
   alternates: { canonical: "/our-work" },
 };
 
