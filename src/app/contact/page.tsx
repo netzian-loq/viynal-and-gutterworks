@@ -18,6 +18,7 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         title="Get a Free Estimate"
         description="Tell us about your project and we'll get back to you fast. No pressure, just honest advice."
+        breadcrumbPath="/contact"
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-5">
@@ -42,6 +43,18 @@ export default function ContactPage() {
                 </a>
               </li>
               <li>
+                <p className="text-white/60">Address</p>
+                <p className="font-semibold">
+                  {business.streetAddress}
+                  <br />
+                  {business.city}, {business.state} {business.zip}
+                </p>
+              </li>
+              <li>
+                <p className="text-white/60">Hours</p>
+                <p className="font-semibold">{business.hours}</p>
+              </li>
+              <li>
                 <p className="text-white/60">Service Area</p>
                 <p className="font-semibold">{business.serviceArea}</p>
               </li>
@@ -49,15 +62,25 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-xl border border-black/10 bg-brand-blue-50 p-6">
-            <h3 className="font-bold text-brand-navy-900">Follow us</h3>
-            <a
-              href={business.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue-600 hover:underline"
-            >
-              Vinyl and Gutterworks of Shelbyville on Facebook
-            </a>
+            <h3 className="font-bold text-brand-navy-900">See our reviews</h3>
+            <div className="mt-2 flex flex-col gap-2">
+              <a
+                href={business.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue-600 hover:underline"
+              >
+                Reviews on Facebook
+              </a>
+              <a
+                href={business.googleReviews}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue-600 hover:underline"
+              >
+                Reviews on Google
+              </a>
+            </div>
           </div>
         </Reveal>
       </section>

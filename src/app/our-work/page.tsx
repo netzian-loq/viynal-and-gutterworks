@@ -68,6 +68,7 @@ export default function OurWorkPage() {
         eyebrow="Our Work"
         title="Recent Projects"
         description="A look at siding, gutter, and window projects we've completed for homeowners in Shelbyville and the surrounding communities."
+        breadcrumbPath="/our-work"
       />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

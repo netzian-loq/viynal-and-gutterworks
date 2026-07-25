@@ -56,12 +56,19 @@ const jsonLd = {
   areaServed: business.serviceArea,
   address: {
     "@type": "PostalAddress",
+    streetAddress: business.streetAddress,
     addressLocality: business.city,
     addressRegion: business.state,
     postalCode: business.zip,
     addressCountry: "US",
   },
-  sameAs: [business.facebook],
+  openingHoursSpecification: business.hoursSchema.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.dayOfWeek,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  sameAs: [business.facebook, business.googleReviews],
   foundingDate: String(business.foundedYear),
   priceRange: "$$",
 };

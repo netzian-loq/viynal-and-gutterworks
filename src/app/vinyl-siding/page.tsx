@@ -4,7 +4,31 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ColorSwatchGrid from "@/components/ColorSwatchGrid";
 import Reveal from "@/components/motion/Reveal";
+import Faq from "@/components/Faq";
 import { business } from "@/lib/business";
+
+const faqItems = [
+  {
+    question: "How long does vinyl siding installation take?",
+    answer:
+      "Most single-family homes are fully sided in 3–5 days, depending on square footage, the number of stories, and how much trim work is involved. We'll give you a firm timeline as part of your free estimate.",
+  },
+  {
+    question: "Do I need to remove my old siding first?",
+    answer:
+      "In most cases, yes — removing the old siding lets us inspect and repair the sheathing underneath, which gives you a straighter, longer-lasting result than installing over existing siding.",
+  },
+  {
+    question: "What does the Royal Building Products warranty actually cover?",
+    answer:
+      "Royal's Double Lifetime Warranty covers manufacturing defects for as long as you own your home, and continues at full (non-prorated) coverage for the next owner if you sell — unlike many competitors that reduce coverage after a resale.",
+  },
+  {
+    question: "Can you match my existing siding color or style?",
+    answer:
+      "We'll bring physical Royal Building Products samples to your home so you can compare them against your existing trim, roof, and landscaping in real daylight before you commit to a color.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Vinyl Siding Installation",
@@ -49,6 +73,7 @@ export default function VinylSidingPage() {
         eyebrow="Vinyl Siding"
         title="Royal Building Products Vinyl Siding"
         description="Durable, low-maintenance siding backed by a Double Lifetime Warranty, installed by your Shelbyville, TN home improvement pros."
+        breadcrumbPath="/vinyl-siding"
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
@@ -149,6 +174,8 @@ export default function VinylSidingPage() {
           </p>
         </div>
       </section>
+
+      <Faq items={faqItems} />
 
       <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
         <section>

@@ -11,14 +11,24 @@ export default function Footer() {
             {business.tagline}. Family-owned and operated, serving{" "}
             {business.serviceArea}.
           </p>
-          <a
-            href={business.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="-ml-2 mt-4 inline-flex items-center gap-2 rounded px-2 py-2 text-sm font-semibold text-brand-blue-500 hover:text-white"
-          >
-            Find us on Facebook
-          </a>
+          <div className="-ml-2 mt-4 flex flex-wrap">
+            <a
+              href={business.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded px-2 py-2 text-sm font-semibold text-brand-blue-500 hover:text-white"
+            >
+              Reviews on Facebook
+            </a>
+            <a
+              href={business.googleReviews}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded px-2 py-2 text-sm font-semibold text-brand-blue-500 hover:text-white"
+            >
+              Reviews on Google
+            </a>
+          </div>
         </div>
 
         <div>
@@ -54,7 +64,11 @@ export default function Footer() {
                 {business.email}
               </a>
             </li>
-            <li className="py-2">{business.serviceArea}</li>
+            <li className="py-2">
+              {business.streetAddress}, {business.city}, {business.state}{" "}
+              {business.zip}
+            </li>
+            <li className="py-2">{business.hours}</li>
           </ul>
         </div>
       </div>

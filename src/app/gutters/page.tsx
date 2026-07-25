@@ -5,7 +5,31 @@ import PageHero from "@/components/PageHero";
 import ColorSwatchGrid from "@/components/ColorSwatchGrid";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import Faq from "@/components/Faq";
 import { business } from "@/lib/business";
+
+const faqItems = [
+  {
+    question: "What's the difference between seamless and sectional gutters?",
+    answer:
+      "Sectional gutters are pre-cut lengths joined with seams every few feet, which are common leak points over time. Seamless gutters are formed on-site to fit your roofline in one continuous run, with joints only at corners and downspouts.",
+  },
+  {
+    question: "How often should gutters be cleaned?",
+    answer:
+      "Most homes do well with a cleaning twice a year — once in late spring and once after the leaves drop in fall. Homes with heavy tree cover nearby may need it more often.",
+  },
+  {
+    question: "Do you install gutter guards?",
+    answer:
+      "We can talk through gutter guard options as part of your estimate if reducing debris buildup and cleaning frequency is a priority for your home.",
+  },
+  {
+    question: "How long does gutter installation take?",
+    answer:
+      "Since we form the gutters on-site to match your home exactly, most installations are completed in a single day.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Seamless Gutter Installation",
@@ -36,6 +60,7 @@ export default function GuttersPage() {
         eyebrow="Seamless Gutters"
         title="Senox Seamless Aluminum Gutters"
         description="American-made gutters, custom-formed on-site for a perfect, seamless fit on your home."
+        breadcrumbPath="/gutters"
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
@@ -128,6 +153,8 @@ export default function GuttersPage() {
           </Reveal>
         </div>
       </section>
+
+      <Faq items={faqItems} />
 
       <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
         <section>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import Faq from "@/components/Faq";
 import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -12,6 +13,29 @@ export const metadata: Metadata = {
     "Ellison replacement windows installed in Shelbyville, TN. Backed by a Limited Lifetime Window and Door Warranty.",
   alternates: { canonical: "/replacement-windows" },
 };
+
+const faqItems = [
+  {
+    question: "How do I know if I need replacement windows or just repairs?",
+    answer:
+      "Common signs it's time to replace rather than repair include drafts you can feel around the frame, windows that are difficult to open or stay open, visible condensation between panes, and noticeably higher heating or cooling bills. We'll give you an honest assessment during your free estimate.",
+  },
+  {
+    question: "How long does window replacement take?",
+    answer:
+      "Most homes with a typical number of windows are completed in one to two days. Larger projects or custom sizes may take a bit longer — we'll walk you through the timeline before work starts.",
+  },
+  {
+    question: "Will new windows actually lower my energy bills?",
+    answer:
+      "Ellison's modern glass and frame technology is designed to reduce drafts and heat transfer compared to older single-pane or worn-out windows, which typically shows up as a noticeable improvement in comfort and energy use.",
+  },
+  {
+    question: "What's covered under the Ellison warranty?",
+    answer:
+      "Ellison's Limited Lifetime Window and Door Warranty covers manufacturer defects in materials and workmanship for as long as you own your home.",
+  },
+];
 
 const features = [
   {
@@ -38,6 +62,7 @@ export default function ReplacementWindowsPage() {
         eyebrow="Replacement Windows"
         title="Ellison Replacement Windows"
         description="Energy-efficient, low-maintenance windows installed by your Shelbyville, TN home improvement pros."
+        breadcrumbPath="/replacement-windows"
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
@@ -122,6 +147,8 @@ export default function ReplacementWindowsPage() {
           </Reveal>
         </div>
       </section>
+
+      <Faq items={faqItems} />
 
       <Reveal className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
         <section>

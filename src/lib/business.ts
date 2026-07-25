@@ -7,11 +7,28 @@ export const business = {
   email: "dodeneal@hotmail.com",
   emailHref: "mailto:dodeneal@hotmail.com",
   serviceArea: "Shelbyville, TN & Surrounding Communities",
+  streetAddress: "1104 Woodbury St",
   city: "Shelbyville",
   state: "TN",
   zip: "37160",
+  hours: "Monday – Friday, 8:00 AM – 5:00 PM",
+  hoursSchema: [
+    {
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+      ],
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
   facebook:
     "https://www.facebook.com/people/Vinyl-and-Gutterworks-of-Shelbyville/100063746672040/",
+  googleReviews:
+    "https://www.google.com/maps/search/?api=1&query=Vinyl+and+Gutterworks+of+Shelbyville+1104+Woodbury+St+Shelbyville+TN+37160",
   foundedYear: 2003,
   siteUrl: "https://www.vinylandgutterworks.com",
 } as const;
