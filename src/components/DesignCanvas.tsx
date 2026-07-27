@@ -22,6 +22,13 @@ function polygonToClipPath(points: [number, number][]) {
   return `polygon(${points.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
 }
 
+/** Turns a traced roofline into a thin closed ribbon straddling that line. */
+function rooflineToRibbon(line: [number, number][], band = 2.5): [number, number][] {
+  const upper = line.map(([x, y]) => [x, Math.max(0, y - band * 0.4)] as [number, number]);
+  const lower = line.map(([x, y]) => [x, y + band * 0.6] as [number, number]);
+  return [...upper, ...lower.reverse()];
+}
+
 export default function DesignCanvas({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0);
   const [category, setCategory] = useState<Category>("siding");
@@ -103,26 +110,23 @@ export default function DesignCanvas({ projects }: { projects: Project[] }) {
               }}
             />
           ))}
+        {category === "gutters" && swatch && (
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              backgroundColor: swatch.hex,
+              mixBlendMode: "color",
+              opacity: 0.85,
+              clipPath: polygonToClipPath(rooflineToRibbon(active.roofline)),
+            }}
+          />
+        )}
       </div>
 
-      {category === "gutters" && swatch ? (
-        <div className="mt-3 flex items-center gap-3 rounded-lg border border-black/10 bg-white p-3 shadow-sm">
-          <span
-            className="h-10 w-10 flex-none rounded-full border border-black/10 shadow-sm"
-            style={{ backgroundColor: swatch.hex }}
-          />
-          <p className="text-sm text-black/70">
-            <span className="font-semibold text-brand-navy-900">
-              {swatch.name}.
-            </span>{" "}
-            Gutters are a thin trim detail, so we show the true color here as
-            a swatch rather than tinting the photo &mdash; it wouldn&apos;t
-            be accurate at that scale.
-          </p>
-        </div>
-      ) : (
-        <p className="mt-3 text-sm text-black/60">
-          {category === "siding" && swatch ? (
+      <p className="mt-3 text-sm text-black/60">
+        {swatch ? (
+          category === "siding" ? (
             <>
               <span className="font-semibold text-brand-navy-900">
                 Color preview: {swatch.name}.
@@ -132,12 +136,21 @@ export default function DesignCanvas({ projects }: { projects: Project[] }) {
               some tint.
             </>
           ) : (
-            <span className="font-semibold text-brand-navy-900">
-              {active.caption}
-            </span>
-          )}
-        </p>
-      )}
+            <>
+              <span className="font-semibold text-brand-navy-900">
+                Color preview: {swatch.name}.
+              </span>{" "}
+              Applied as a band along the traced roofline, where the gutter
+              actually mounts &mdash; not a pixel-precise trace of the
+              gutter itself.
+            </>
+          )
+        ) : (
+          <span className="font-semibold text-brand-navy-900">
+            {active.caption}
+          </span>
+        )}
+      </p>
 
       <div className="mt-8">
         <p className="text-sm font-semibold text-brand-navy-900">

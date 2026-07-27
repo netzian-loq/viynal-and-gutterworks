@@ -9,11 +9,16 @@ export type Project = {
   /**
    * Hand-traced approximation of the siding/wall area, as one or more
    * polygons in percent-of-image coordinates (0-100, top-left origin).
-   * This is a manual estimate, not real object detection — it keeps the
-   * color preview off the sky/roof/ground but doesn't precisely cut out
-   * every window or door.
+   * Verified by rendering each polygon over its photo and adjusting
+   * until it tracked the actual roofline/ground line, not guessed blind.
    */
   sidingMask: Point[][];
+  /**
+   * The traced roofline/eave (left-to-right), used to generate a thin
+   * gutter-color band right at the roof/wall line, where a gutter is
+   * actually mounted — not a guess at the literal few-pixel gutter itself.
+   */
+  roofline: Point[];
 };
 
 export const projects: Project[] = [
@@ -25,10 +30,11 @@ export const projects: Project[] = [
     height: 480,
     sidingMask: [
       [
-        [0, 23], [13, 23], [25, 10], [37, 24], [48, 29],
-        [100, 19], [100, 78], [0, 78],
+        [0, 22], [15, 22], [30, 8], [45, 24], [70, 25],
+        [100, 22], [100, 60], [0, 60],
       ],
     ],
+    roofline: [[0, 22], [15, 22], [30, 8], [45, 24], [70, 25], [100, 22]],
   },
   {
     src: "/images/our-work/project-ben-adams.jpg",
@@ -38,9 +44,13 @@ export const projects: Project[] = [
     height: 480,
     sidingMask: [
       [
-        [0, 40], [15, 22], [30, 40], [45, 19], [60, 40],
-        [75, 30], [100, 35], [100, 62], [0, 62],
+        [0, 50], [10, 50], [18, 42], [28, 53], [42, 18], [52, 42],
+        [62, 50], [75, 42], [88, 25], [100, 35], [100, 68], [0, 68],
       ],
+    ],
+    roofline: [
+      [0, 50], [10, 50], [18, 42], [28, 53], [42, 18], [52, 42],
+      [62, 50], [75, 42], [88, 25], [100, 35],
     ],
   },
   {
@@ -51,9 +61,13 @@ export const projects: Project[] = [
     height: 282,
     sidingMask: [
       [
-        [0, 55], [10, 40], [22, 55], [35, 42], [50, 30],
-        [65, 40], [78, 32], [100, 45], [100, 72], [0, 72],
+        [0, 36], [12, 18], [22, 42], [32, 12], [44, 50], [50, 46],
+        [65, 20], [78, 42], [100, 38], [100, 75], [0, 75],
       ],
+    ],
+    roofline: [
+      [0, 36], [12, 18], [22, 42], [32, 12], [44, 50], [50, 46],
+      [65, 20], [78, 42], [100, 38],
     ],
   },
   {
@@ -64,9 +78,14 @@ export const projects: Project[] = [
     height: 634,
     sidingMask: [
       [
-        [0, 45], [8, 5], [20, 42], [35, 38], [50, 25], [62, 3],
-        [75, 30], [88, 20], [100, 32], [100, 88], [0, 88],
+        [0, 22], [8, 6], [17, 30], [22, 18], [30, 27], [35, 42], [42, 42],
+        [50, 3], [62, 27], [70, 20], [78, 10], [88, 27], [100, 22],
+        [100, 75], [0, 75],
       ],
+    ],
+    roofline: [
+      [0, 22], [8, 6], [17, 30], [22, 18], [30, 27], [35, 42], [42, 42],
+      [50, 3], [62, 27], [70, 20], [78, 10], [88, 27], [100, 22],
     ],
   },
   {
@@ -77,9 +96,13 @@ export const projects: Project[] = [
     height: 652,
     sidingMask: [
       [
-        [0, 42], [15, 10], [28, 38], [40, 22], [50, 4], [62, 22],
-        [72, 15], [85, 30], [100, 25], [100, 88], [0, 88],
+        [0, 20], [8, 4], [20, 35], [30, 32], [38, 55], [50, 28], [58, 55],
+        [65, 10], [75, 30], [88, 32], [100, 22], [100, 88], [0, 88],
       ],
+    ],
+    roofline: [
+      [0, 20], [8, 4], [20, 35], [30, 32], [38, 55], [50, 28], [58, 55],
+      [65, 10], [75, 30], [88, 32], [100, 22],
     ],
   },
   {
@@ -90,10 +113,11 @@ export const projects: Project[] = [
     height: 518,
     sidingMask: [
       [
-        [0, 28], [30, 28], [45, 20], [58, 30], [70, 15],
-        [85, 5], [100, 15], [100, 70], [0, 70],
+        [0, 22], [25, 15], [45, 20], [55, 35], [70, 25],
+        [88, 5], [100, 15], [100, 72], [0, 72],
       ],
     ],
+    roofline: [[0, 22], [25, 15], [45, 20], [55, 35], [70, 25], [88, 5], [100, 15]],
   },
   {
     src: "/images/our-work/project-house8.png",
@@ -103,9 +127,14 @@ export const projects: Project[] = [
     height: 542,
     sidingMask: [
       [
-        [0, 60], [8, 35], [20, 55], [30, 25], [45, 15], [52, 30],
-        [60, 10], [75, 32], [88, 40], [100, 45], [100, 85], [0, 85],
+        [0, 58], [8, 48], [18, 62], [25, 33], [35, 52], [42, 42], [50, 58],
+        [56, 12], [62, 45], [68, 37], [78, 50], [88, 45], [100, 48],
+        [100, 88], [0, 88],
       ],
+    ],
+    roofline: [
+      [0, 58], [8, 48], [18, 62], [25, 33], [35, 52], [42, 42], [50, 58],
+      [56, 12], [62, 45], [68, 37], [78, 50], [88, 45], [100, 48],
     ],
   },
   {
@@ -116,9 +145,13 @@ export const projects: Project[] = [
     height: 386,
     sidingMask: [
       [
-        [0, 60], [15, 45], [30, 50], [48, 35], [62, 42],
-        [78, 32], [100, 38], [100, 80], [0, 80],
+        [0, 46], [15, 35], [24, 22], [35, 38], [48, 52], [58, 35],
+        [65, 26], [75, 40], [100, 50], [100, 82], [0, 82],
       ],
+    ],
+    roofline: [
+      [0, 46], [15, 35], [24, 22], [35, 38], [48, 52], [58, 35],
+      [65, 26], [75, 40], [100, 50],
     ],
   },
   {
@@ -127,16 +160,11 @@ export const projects: Project[] = [
     caption: "Ironstone Siding with Black Gutters",
     width: 693,
     height: 440,
-    // Mostly brick, not siding — only the two dark board-and-batten
-    // gable ends are an actual siding material, so those are the only
-    // regions masked here.
-    sidingMask: [
-      [
-        [5, 45], [15, 15], [30, 45],
-      ],
-      [
-        [38, 50], [48, 28], [62, 50],
-      ],
-    ],
+    // This house is almost entirely brick, not vinyl siding. Only one
+    // gable end (the dark one, center) is an actual siding material —
+    // the other light-colored gable is brick, so it's excluded here
+    // rather than mislabeling brick as re-colorable siding.
+    sidingMask: [[[42, 50], [50, 35], [60, 50]]],
+    roofline: [[0, 58], [30, 57], [55, 51], [68, 57], [100, 61]],
   },
 ];
