@@ -7,6 +7,7 @@ import Reveal from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import Faq from "@/components/Faq";
 import { business } from "@/lib/business";
+import { gutterColors } from "@/lib/colors";
 
 const faqItems = [
   {
@@ -37,21 +38,6 @@ export const metadata: Metadata = {
     "Senox seamless aluminum gutters installed in Shelbyville, TN. 5″ & 6″ K-style in 30+ colors and copper.",
   alternates: { canonical: "/gutters" },
 };
-
-const gutterColors = [
-  { name: "White", hex: "#F2F2F0" },
-  { name: "Almond", hex: "#E6D9BF" },
-  { name: "Clay", hex: "#B98A5C" },
-  { name: "Sandstone", hex: "#C9B48C" },
-  { name: "Musket Brown", hex: "#5B4636" },
-  { name: "Royal Brown", hex: "#4A3628" },
-  { name: "Mill Bronze", hex: "#6B5B4B" },
-  { name: "Copper Penny", hex: "#B26A3E" },
-  { name: "Forest Green", hex: "#3E5641" },
-  { name: "Slate Gray", hex: "#5B5F62" },
-  { name: "Ivy", hex: "#4C5B45" },
-  { name: "Black", hex: "#1C1C1C" },
-];
 
 export default function GuttersPage() {
   return (

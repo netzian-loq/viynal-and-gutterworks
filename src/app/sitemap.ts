@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gutters",
     "/replacement-windows",
     "/our-work",
+    "/design-canvas",
     "/contact",
   ];
 

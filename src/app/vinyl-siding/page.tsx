@@ -6,6 +6,7 @@ import ColorSwatchGrid from "@/components/ColorSwatchGrid";
 import Reveal from "@/components/motion/Reveal";
 import Faq from "@/components/Faq";
 import { business } from "@/lib/business";
+import { sidingColors, shakeColors, boardBattenColors } from "@/lib/colors";
 
 const faqItems = [
   {
@@ -36,35 +37,6 @@ export const metadata: Metadata = {
     "Royal Building Products vinyl siding installed in Shelbyville, TN. Double Lifetime Warranty. Browse siding, shake, and board & batten colors.",
   alternates: { canonical: "/vinyl-siding" },
 };
-
-const sidingColors = [
-  { name: "Arctic White", hex: "#F5F6F5" },
-  { name: "Colonial White", hex: "#EFE9DD" },
-  { name: "Sandstone Beige", hex: "#D8C7A8" },
-  { name: "Wicker", hex: "#C9B48C" },
-  { name: "Clay", hex: "#B98A5C" },
-  { name: "Cypress", hex: "#8C9077" },
-  { name: "Woodland Green", hex: "#4C5B45" },
-  { name: "Musket Brown", hex: "#5B4636" },
-  { name: "Storm Cloud Gray", hex: "#8A8F94" },
-  { name: "Slate Blue", hex: "#516176" },
-  { name: "Autumn Red", hex: "#8C3B2E" },
-  { name: "Black", hex: "#1C1C1C" },
-];
-
-const shakeColors = [
-  { name: "Cedar", hex: "#B4855A" },
-  { name: "Weathered Wood", hex: "#8C7A63" },
-  { name: "Harvard Slate", hex: "#5B5F62" },
-  { name: "Nantucket Gray", hex: "#A6A69B" },
-];
-
-const boardBattenColors = [
-  { name: "Espresso", hex: "#3B2A20" },
-  { name: "Coastal Blue", hex: "#3E5C76" },
-  { name: "Fern", hex: "#4B5F44" },
-  { name: "Charcoal", hex: "#3A3A3A" },
-];
 
 export default function VinylSidingPage() {
   return (
