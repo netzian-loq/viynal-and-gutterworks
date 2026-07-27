@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { sidingColors, gutterColors } from "@/lib/colors";
+import type { Project } from "@/lib/projects";
 
-type Project = { src: string; alt: string; caption: string };
 type Swatch = { name: string; hex: string };
 type Category = "siding" | "gutters";
 
@@ -17,6 +17,10 @@ const categoryLabels: Record<Category, string> = {
   siding: "Siding Colors",
   gutters: "Gutter Colors",
 };
+
+function polygonToClipPath(points: [number, number][]) {
+  return `polygon(${points.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
+}
 
 export default function DesignCanvas({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0);
@@ -72,7 +76,10 @@ export default function DesignCanvas({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-xl shadow-lg sm:aspect-[16/9]">
+      <div
+        className="relative w-full overflow-hidden rounded-xl shadow-lg"
+        style={{ aspectRatio: `${active.width} / ${active.height}` }}
+      >
         <Image
           key={active.src}
           src={active.src}
@@ -81,33 +88,56 @@ export default function DesignCanvas({ projects }: { projects: Project[] }) {
           sizes="(min-width: 768px) 700px, 100vw"
           className="object-cover"
         />
-        {swatch && (
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              backgroundColor: swatch.hex,
-              mixBlendMode: "color",
-              opacity: 0.55,
-            }}
-          />
-        )}
+        {category === "siding" &&
+          swatch &&
+          active.sidingMask.map((points, i) => (
+            <div
+              key={i}
+              aria-hidden
+              className="absolute inset-0"
+              style={{
+                backgroundColor: swatch.hex,
+                mixBlendMode: "color",
+                opacity: 0.6,
+                clipPath: polygonToClipPath(points),
+              }}
+            />
+          ))}
       </div>
-      <p className="mt-3 text-sm text-black/60">
-        {swatch ? (
-          <>
+
+      {category === "gutters" && swatch ? (
+        <div className="mt-3 flex items-center gap-3 rounded-lg border border-black/10 bg-white p-3 shadow-sm">
+          <span
+            className="h-10 w-10 flex-none rounded-full border border-black/10 shadow-sm"
+            style={{ backgroundColor: swatch.hex }}
+          />
+          <p className="text-sm text-black/70">
             <span className="font-semibold text-brand-navy-900">
-              Color mood preview: {swatch.name}.
+              {swatch.name}.
             </span>{" "}
-            An approximate tint over the whole photo for inspiration &mdash;
-            not a precise rendering of new siding.
-          </>
-        ) : (
-          <span className="font-semibold text-brand-navy-900">
-            {active.caption}
-          </span>
-        )}
-      </p>
+            Gutters are a thin trim detail, so we show the true color here as
+            a swatch rather than tinting the photo &mdash; it wouldn&apos;t
+            be accurate at that scale.
+          </p>
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-black/60">
+          {category === "siding" && swatch ? (
+            <>
+              <span className="font-semibold text-brand-navy-900">
+                Color preview: {swatch.name}.
+              </span>{" "}
+              Hand-traced to the siding area on this photo &mdash; not real
+              product detection, so window and door trim may still pick up
+              some tint.
+            </>
+          ) : (
+            <span className="font-semibold text-brand-navy-900">
+              {active.caption}
+            </span>
+          )}
+        </p>
+      )}
 
       <div className="mt-8">
         <p className="text-sm font-semibold text-brand-navy-900">
