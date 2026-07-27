@@ -38,12 +38,23 @@ export default function Footer() {
           <ul className="mt-1">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block py-2 text-sm text-white/70 hover:text-white"
-                >
-                  {item.label}
-                </Link>
+                {"external" in item && item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-2 text-sm text-white/70 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="block py-2 text-sm text-white/70 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

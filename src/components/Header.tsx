@@ -29,6 +29,19 @@ export default function Header() {
 
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
+            if ("external" in item && item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-brand-navy-900 transition-colors hover:bg-brand-blue-50 hover:text-brand-blue-600"
+                >
+                  {item.label}
+                </a>
+              );
+            }
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
@@ -76,16 +89,29 @@ export default function Header() {
       {open && (
         <div className="border-t border-black/10 bg-white lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col px-4 py-2">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-3 text-base font-semibold text-brand-navy-900 hover:bg-brand-blue-50"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) =>
+              "external" in item && item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="rounded-md px-3 py-3 text-base font-semibold text-brand-navy-900 hover:bg-brand-blue-50"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-md px-3 py-3 text-base font-semibold text-brand-navy-900 hover:bg-brand-blue-50"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
             <a
               href={business.phoneHref}
               className="mt-2 mb-3 rounded-md bg-brand-navy-900 px-4 py-3 text-center text-base font-bold text-white"
